@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xiaov511收藏</title>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="CollectionStyle.css"> -->
+  <link rel="stylesheet" href="../BasicSettings/BasicStyle.css">
+  <link rel="icon" href="https://xiaov511-1356701677.cos.ap-nanjing.myqcloud.com/vicon.ico" type="image/x-icon">
+    <!-- 字体嵌入 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+  <style id="collectionStyle">
+    /* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 全局样式 */
+body {
+    font-family: "Noto Serif SC", SimSun, "宋体", serif;
+    background-color: #112041;
+    color: #6287ac;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    align-content: center;
+}
+
+/* 头部导航 */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: #112041;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    padding: 16px 0;
+}
+
+.site-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #6287ac;
+    margin: 24px 0;
+}
+
+@media (min-width: 768px) {
+    .site-title {
+        margin: 24px 0;
+    }
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+}
+
+.nav-button {
+    font-family: "CustomSong", SimSun, "宋体", serif;
+    padding: 12px 24px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.3rem;
+    color: #6287ac;
+}
+
+.nav-button.active {
+    color: #CA462F;
+    border-bottom: 2px solid #CA462F;
+}
+
+.nav-button:hover {
+    color: #b0bbdc;
+}
+
+/* 内容区域 */
+main {
+    padding: 32px 0;
+}
+
+.section-header {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 70px;
+    font-size: 1.7rem;
+    line-height: 2.4rem;
+}
+
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+@media (min-width: 0) {
+    .content-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 640px) {
+    .content-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .content-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .content-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* 动画效果 */
+.content-section {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* 页脚样式 */
+.site-footer {
+    color: #6287ac;
+    padding: 32px 0;
+    margin-top: 48px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.footer-brand h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.footer-brand p {
+    color: #6287ac;
+    font-size: 14px;
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+    .social-links {
+        margin-top: 0;
+    }
+}
+
+.social-icon {
+    color: #6287ac;
+    font-size: 24px;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: #b0bbdc;
+}
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 24px;
+    text-align: center;
+    color: #6287ac;
+    font-size: 14px;
+}
+
+/* 作品卡片样式 */
+.vlink {
+    width: 100%;
+    text-decoration: none;
+    animation: fadeInUp 1s ease-out;
+    transition: transform 0.45s;
+    transform-style: preserve-3d;
+    transition: background-color 0.3s ease;
+}
+.vlink:hover .vsurface{
+    transform: scale(1.07);
+}
+.vsurface {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    position: relative;
+    border: 6px solid #6287ac;
+    box-sizing: border-box;
+    border-radius: 10px;
+    transition: border 0.3s ease;
+}
+
+.vdown {
+    display: flex;
+    flex-direction: column;
+    padding: 0 6px;
+    gap: 0px;
+}
+
+.vtitle {
+    font-size: 1.3rem;
+    color: #6287ac;
+    margin-bottom: 5px;
+    display: flex;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.rating-stars {
+    color: #6287ac;
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.vtext {
+    line-height: 1.2;
+    font-size: 1rem;
+    color: #6287ac;
+    display: flex;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.vlink:hover .vsurface {
+    border: 9px solid #b0bbdc;
+}
+
+.vlink:hover .vtitle, .vlink:hover .vtext, .vlink:hover .rating-stars {
+    color: #b0bbdc;
+}
+
+@media (max-width: 700px) {
+    .content-grid {
+        gap: 10px;
+    }
+    .vsurface {
+        border: 4px solid #6287ac;
+        border-radius: 8px;
+    }
+}
+  </style>
+</head>
+
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="container">
+      <!-- 导航切换 -->
+      <nav class="main-nav">
+        <button id="movies-tab" class="nav-button active" onclick="switchTab('movies')">
+          <i class="fa fa-film mr-1"></i> 电影
+        </button>
+        <button id="books-tab" class="nav-button" onclick="switchTab('books')">
+          <i class="fa fa-book mr-1"></i> 书籍
+        </button>
+        <button id="games-tab" class="nav-button" onclick="switchTab('games')">
+          <i class="fa fa-gamepad mr-1"></i> 游戏
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+      <h1 class="site-title">
+        近期文艺作品批判性鉴赏分享大会
+      </h1>
+      <!-- 影单内容 -->
+      <section id="movies-content" class="content-section">
+        <div class="section-header">
+          <i style="color: #b0bbdc; font-size: 1.3rem;">电影发明以后，人类的生命，比起以前延长了至少三倍。    ——杨德昌《一一》</i><br>我有的时候觉得影视比小说更接近真实。<br>因为人对文字的接收靠的是阅读的速度，你快它便快，你慢它便慢<br>因为文字的进程跟随人的阅读速度<br>但看电影时你只能跟着进度条不断向前，就像现实中的时间流逝，规划电影的导演便是时间之神。
+        </div>
+        <!-- 影视卡片网格 -->
+        <div class="content-grid">
+          <a href="https://movie.douban.com/subject/1292329/" class="vlink" target="_blank">
+              <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p848381236.webp" class="vsurface" alt="电影海报" loading="lazy">
+              <div class="vdown">
+                  <div class="vtitle">牯岭街少年杀人事件</div>
+                  <div class="rating-stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                  </div>
+                  <div class="vtext">(1991)<br></div>
+              </div>
+          </a>
+          <a href="https://movie.douban.com/subject/1291875/" class="vlink" target="_blank">
+            <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2564685215.webp" class="vsurface" alt="电影海报" loading="lazy">
+            <div class="vdown">
+                <div class="vtitle">阳光灿烂的日子</div>
+                <div class="rating-stars">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="vtext">(1994)<br></div>
+            </div>
+          </a>
+          <a href="https://movie.douban.com/subject/1292001/" class="vlink" target="_blank">
+            <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/m/public/p2910849080.webp" class="vsurface" alt="电影海报" loading="lazy">
+            <div class="vdown">
+                <div class="vtitle">海上钢琴师</div>
+                <div class="rating-stars">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="vtext">(1998)<br></div>
+            </div>
+          </a>
+          <a href="https://movie.douban.com/subject/1292260/" class="vlink" target="_blank">
+            <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2501047088.webp" class="vsurface" alt="电影海报" loading="lazy">
+            <div class="vdown">
+                <div class="vtitle">现代启示录</div>
+                <div class="rating-stars">
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                </div>
+                <div class="vtext">(1979)<br></div>
+            </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1857099/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/m/public/p2913091063.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">老无所依</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <div class="vtext">(2007)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1872133/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p520162740.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">三峡好人</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(2006)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1292225/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2461253191.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">闪灵</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(1980)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1291832/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1910902213.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">低俗小说</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(1994)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1300299/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p1633113220.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">杀人回忆</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(2003)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/2129039/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2553594918.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">飞屋环游记</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(2009)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/2998270/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p1078047854.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">大侦探福尔摩斯</div>
+                        <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2009)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1299661/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2615399343.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">苏州河</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2000)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1296196/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2556724149.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">乱</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <div class="vtext">(1985)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1294362/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2308392633.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">星球大战前传1：幽灵的威胁</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(1999)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/4237879/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p500548437.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">人在囧途</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2010)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1781126/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p470486287.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">十二宫</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2007)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/30323120/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2628440526.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">酒精计划</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2020)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1303535/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2630100110.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">战场上的快乐圣诞</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(1983)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1464526/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/photo/m/public/p2685125451.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">横空出世</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(1999)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1292000/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1910931622.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">搏击俱乐部</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(1999)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1292222/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p792510233.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">出租车司机</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(1976)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/30252495/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2587146023.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">1917</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <div class="vtext">(2019)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/26952704/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2539127687.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">巴斯特·斯克鲁格斯的歌谣</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2018)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/20470074/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1958733032.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">言叶之庭</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2013)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1291838/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/m/public/p2197150746.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">红猪</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(1992)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/26799731/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/s_ratio_poster/public/p2505525050.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">请以你的名字呼唤我</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                        </div>
+                        <div class="vtext">(2017)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1292434/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/m/public/p2494297246.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">一一</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(2000)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1292233/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p529908155.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">发条橙</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <div class="vtext">(1971)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1422283/" class="vlink" target="_blank">
+                    <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/photo/m/public/p2678301421.webp" class="vsurface" alt="电影海报" loading="lazy">
+                    <div class="vdown">
+                        <div class="vtitle">高山下的花环</div>
+                        <div class="rating-stars">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <div class="vtext">(1984)<br></div>
+                    </div>
+                </a>
+                <a href="https://movie.douban.com/subject/1291844/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/s_ratio_poster/public/p1910909085.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">终结者2：审判日</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(1991)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/1395091/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p1351050722.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">未麻的部屋</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(1997)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/1305690/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/m/public/p2605009707.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">阿飞正传</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(1990)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/1292215/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2447590313.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">天使爱美丽</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2001)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/1291543/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/l/public/p2219011938.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">功夫</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(2004)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/11525673/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/photo/m/public/p2924932696.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">布达佩斯大饭店</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(2014)<br></div>
+                </div>
+            </a>
+            <a href="https://movie.douban.com/subject/1291546/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/photo/m/public/p2911205318.webp" class="vsurface" alt="电影海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">霸王别姬</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(1993)<br></div>
+                </div>
+            </a>
+        </div>
+      </section>
+      
+      <!-- 书单内容 (默认隐藏) -->
+      <section id="books-content" class="content-section hidden">
+        <div class="section-header">
+          <div class="section-header">
+            <i style="color: #b0bbdc; font-size: 1.3rem;">看书好啊！那就看吧！</i><br>当年在晚自习我把书藏在课本下读，如今水课我把书下到手机里读<br>
+          </div>
+        </div>
+        
+        <!-- 书籍卡片网格 -->
+        <div class="content-grid">
+            <a href="https://book.douban.com/subject/2046236/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/subject/l/public/s5765615.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">庄子</div>
+                    <div class="vtext">庄周<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/36271578/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s34587931.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">海子的诗</div>
+                    <div class="vtext">海子<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/1008357/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s1436519.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">水浒传</div>
+                    <div class="vtext">施耐庵<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/34437694/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s33487791.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">惶然录</div>
+                    <div class="vtext">费尔南多·佩索阿<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/26671805/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s33541750.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">另一个，同一个</div>
+                    <div class="vtext">豪尔赫·路易斯·博尔赫斯<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/25841074/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s34393581.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">契诃夫小说全集</div>
+                    <div class="vtext">安东·契诃夫<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/6534893/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s6913548.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">暴风雨使我安睡</div>
+                    <div class="vtext">顾城<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/2053249/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s2380159.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">麦田里的守望者</div>
+                    <div class="vtext">杰罗姆·大卫·塞林格<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/1827374/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s1765799.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">東方快車謀殺案</div>
+                    <div class="vtext">阿加莎·克里斯蒂<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/26303655/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/subject/l/public/s28017875.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">欧·亨利短篇小说集</div>
+                    <div class="vtext">欧·亨利<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/2046909/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/subject/l/public/s34099297.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">故事新编</div>
+                    <div class="vtext">鲁迅<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/34826113/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/subject/l/public/s33627136.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">地下室手记</div>
+                    <div class="vtext">费奥多尔·陀思妥耶夫斯基<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/5910656/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s4594868.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">我与地坛</div>
+                    <div class="vtext">史铁生<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/24257486/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/subject/l/public/s27003183.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">局外人</div>
+                    <div class="vtext">阿尔贝·加缪<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/4879615/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s6183148.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">升级版冒险小虎队</div>
+                    <div class="vtext">托马斯·布热齐纳<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/3620495/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/subject/l/public/s3892925.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">独闯天下</div>
+                    <div class="vtext">罗尔德·达尔<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/33476142/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s33436541.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">占星术杀人魔法</div>
+                    <div class="vtext">岛田庄司<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/25829693/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s27409671.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">永恒的终结</div>
+                    <div class="vtext">艾萨克·阿西莫夫<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/26941500/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s29407650.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">希腊棺材之谜</div>
+                    <div class="vtext">埃勒里·奎因<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/30444188/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img9.doubanio.com/view/subject/l/public/s29989005.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">边城</div>
+                    <div class="vtext">沈从文<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/27070488/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/subject/l/public/s29907893.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">围城</div>
+                    <div class="vtext">钱钟书<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/26734559/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img3.doubanio.com/view/subject/l/public/s28688273.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">棋王·树王·孩子王</div>
+                    <div class="vtext">阿城<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/6082808/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s27237850.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">百年孤独</div>
+                    <div class="vtext">加西亚·马尔克斯<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/35947071/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s34261119.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">德米安</div>
+                    <div class="vtext">赫尔曼·黑塞<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/27091211/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s29953230.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">罗生门</div>
+                    <div class="vtext">芥川龙之介<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/34947576/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img1.doubanio.com/view/subject/l/public/s33919730.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">黄金时代</div>
+                    <div class="vtext">王小波<br></div>
+                </div>
+            </a>
+            <a href="https://book.douban.com/subject/27200257/" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://img2.doubanio.com/view/subject/l/public/s34412041.jpg" class="vsurface" alt="书籍封面" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">挪威的森林</div>
+                    <div class="vtext">村上春树<br></div>
+                </div>
+            </a>
+            
+        </div>    
+      </section>
+
+      <!-- 游戏内容 (默认隐藏) -->
+      <section id="games-content" class="content-section hidden">
+        <div class="section-header">
+          <div class="section-header">
+            <i style="color: #b0bbdc; font-size: 1.3rem;">终于有电脑了！</i><br>爽打啊兄弟
+          </div>
+        </div>
+        
+        <!-- 书籍卡片网格 -->
+        <div class="content-grid">
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/255710" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/913f5bf763c8f0e93c9f8dd63ff3782c.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">都市-天际线</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(2016)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/653530" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/a8332c3cfa5211ee092650a92021d8a7.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">奥伯拉丁的回归</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2018)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/632470" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/cf00deee0b3c87a31a88c7a9fd7c3b09.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">极乐迪斯科</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2019)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1174180" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/ceec93a1ee576fd8901824c73e3f6e9c.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">荒野大镖客：救赎</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2018)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1091500" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/7709f0a41e35bb776731328249c39d13.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">赛博朋克2077</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(2020)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1931770" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/e3575ce0b9a4cfd833358ab37bc100df.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">巴别塔圣歌</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">2021<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/323190" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/85e5cc8dd7c008d1322c828ca56bb5bf.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">冰汽时代</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2018)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/2379780" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/5f85763e7406bac8bb2d5845038f85a3.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">Balatro小丑牌</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2024)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/274190" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/84464c56577997110918701ea4237fc8.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">武装原型</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2015)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1677770" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/f6a8681e81500d7d7548a7d381ec9a1f.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">黄金像谜案</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2022)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/268910" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/d6d406b6b5338e261e9de2541ba2992c.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">茶杯头</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2017)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1943950" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/ba5cbd7efea8b779e8d9a0960d81a353.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">逃离后室</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2022)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/227300" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/9cf5fef0a7f88e6e64884aa587f9fc64.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">欧洲卡车模拟2</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2012)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/557600" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/c619aa97de9e3a2c665aa9ffb798a2e4.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">画中世界</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2017)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/367520" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/fa2c9559eb048314f755ec8e8397a7bd.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">空洞骑士</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2017)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/304430" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/8f63c6e9a935721bfe69393234cdc9cc.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">Inside</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2016)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/3097560" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/8ab190048b7492fe5203a26b6c4cb9d9.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">骗子酒吧</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2024)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/1304930" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/90f45dc7cd39d51beec7f2fc32c32bb2.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">逃生试炼</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2023)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/728880" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/62f842e076cfd1ad2e7abe5fef69fd1e.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">胡闹厨房2</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2018)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/3590" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/499375ecff4b15f61e7e9819e4a4439a.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">植物大战僵尸</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <div class="vtext">(2009)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/413150" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/9d187f44487e10bc3ce3cf6e5d660641.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">星露谷物语</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2016)<br></div>
+                </div>
+            </a>
+            <a href="" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/67be68ce4b12396e41fb5d43032d8d0f.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">ThisIsThePolice</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2016)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/206440" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/e2494c2cc944597a89cef41e769c9b01.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">去月球</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2011)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/console/900007274" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/5aa2981307c08f35d10b46e185a37056.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">勇敢的心：伟大战争</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                        <i class="fa fa-star-o"></i>
+                    </div>
+                    <div class="vtext">(2014)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/501300" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/49eb7c3ce670d006e0089a1603b0749c.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">艾迪芬奇的记忆</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2017)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/console/900017397" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/3a2939b50f2b79b7274f9b1548e7f6f7.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">艾尔登法环</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2022)<br></div>
+                </div>
+            </a>
+            <a href="https://www.xiaoheihe.cn/app/topic/game/pc/2358720" class="vlink" target="_blank">
+                <img src="https://images.weserv.nl/?url=https://cdn2.steamgriddb.com/thumb/9130e5ada60abd2e13efb19571cede1d.jpg" class="vsurface" alt="游戏海报" loading="lazy">
+                <div class="vdown">
+                    <div class="vtitle">黑神话-悟空</div>
+                    <div class="rating-stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <div class="vtext">(2024)<br></div>
+                </div>
+            </a>
+        </div>    
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>我的收藏</h3>
+          <p>对对对对对对对就该这样记录 你以为旁边的几个图标能点击吗？不，这是我放在这测试用的。</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fa fa-github"></i></a>
+          <a href="#" class="social-icon"><i class="fa fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fa fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="CollectionScript.js"></script>
+
+    <script src="../BasicSettings/ComponentLoader1.js"></script>
+    <script src="../BasicSettings/BasicScript.js"></script>
+</body>
+</html>
+    
